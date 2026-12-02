@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --surface-subtle: #f3f1ec;
+  --border: #e6e2d9;
+  --text: #191816;
+  --text-muted: #6b675f;
+  --accent: #1e5b50;
+  --accent-hover: #174940;
+  --accent-soft: #e8f3f0;
+  --danger: #c8233b;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111110;
+    --surface: #1b1b19;
+    --surface-subtle: #242320;
+    --border: #2e2c28;
+    --text: #f5f4ef;
+    --text-muted: #9c978d;
+    --accent: #36a48e;
+    --accent-hover: #42b8a0;
+    --accent-soft: rgba(54, 164, 142, 0.15);
+    --danger: #f2546b;
+  }
+}
+
+/* Native mobile baseline (mobile-native + emil-design-eng) */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  overscroll-behavior: none;
+  min-height: 100dvh;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Prevent iOS Safari input auto-zoom while preserving user accessibility zoom */
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Pressable tactile feedback on pointer-down (:active) */
+.pressable {
+  transition:
+    transform 130ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    opacity 150ms ease;
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+/* Safe area helpers */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pb-nav-safe {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+.sheet-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Hide horizontal scrollbar on filter chips while keeping smooth native scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Modal & sheet entry animations (never scale(0) — always scale(0.96) + opacity) */
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes sheetEnter {
+  from {
+    opacity: 0.6;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes backdropEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-modal-enter {
+  animation: modalEnter 220ms var(--ease-out) forwards;
+}
+
+.animate-sheet-enter {
+  animation: sheetEnter 280ms var(--ease-drawer) forwards;
+}
+
+.animate-backdrop-enter {
+  animation: backdropEnter 180ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-modal-enter,
+  .animate-sheet-enter {
+    animation: backdropEnter 150ms ease forwards;
+  }
+  .pressable:active {
+    transform: none;
+  }
+}
+
+/* Monospace helper for ID numbers */
+.font-mono-id {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
